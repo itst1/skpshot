@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>skpshot demo page</title>
+<style>
+  body { margin: 0; font-family: -apple-system, "Helvetica Neue", "Hiragino Sans", sans-serif; color: #1d2433; background: #f6f7fb; }
+  header { background: linear-gradient(90deg, #2f5bd3, #7a3fd1); color: #fff; padding: 22px 40px; display: flex; align-items: center; gap: 16px; }
+  header h1 { margin: 0; font-size: 26px; font-weight: 700; }
+  header span { opacity: .85; font-size: 15px; }
+  main { display: grid; grid-template-columns: 1fr 380px; gap: 28px; padding: 28px 40px; }
+  .card { background: #fff; border-radius: 14px; box-shadow: 0 2px 10px rgba(20,30,60,.08); padding: 22px 26px; }
+  h2 { margin: 0 0 10px; font-size: 20px; }
+  p { line-height: 1.6; margin: 0 0 12px; font-size: 15px; }
+  .ja { font-size: 15px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 8px; }
+  th, td { border-bottom: 1px solid #e3e6ef; padding: 8px 10px; text-align: left; }
+  th { color: #5a6478; font-weight: 600; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .tags span { display: inline-block; background: #eef1fb; color: #2f5bd3; border-radius: 999px; padding: 4px 12px; margin: 0 6px 6px 0; font-size: 13px; }
+  .btn { display: inline-block; background: #2f5bd3; color: #fff; border-radius: 8px; padding: 10px 18px; font-weight: 600; font-size: 14px; }
+  img { width: 100%; border-radius: 10px; display: block; }
+  code { font-family: Menlo, monospace; background: #eef1fb; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+</style></head>
+<body>
+<header><svg width="34" height="34" viewBox="0 0 34 34"><rect x="3" y="3" width="28" height="28" rx="7" fill="#fff" opacity=".9"/><path d="M10 22 L17 10 L24 22 Z" fill="#2f5bd3"/></svg>
+<h1>skpshot demo</h1><span>A page made only to test saving screenshots as drawing commands</span></header>
+<main>
+  <div>
+    <div class="card">
+      <h2>Why save drawing commands?</h2>
+      <p>A screenshot stores every pixel. The browser, however, drew this page from a short list of commands:
+      <code>drawRect</code>, <code>drawTextBlob</code>, <code>drawImage</code>… Saving that list instead keeps text as text and
+      flat colours as single numbers.</p>
+      <p class="ja">スクリーンショットは画素をすべて保存しますが、ブラウザはこの画面を短い描画命令の列から描いています。その命令を保存すれば、文字は文字のまま、単色は1つの数字で持てます。</p>
+      <div class="tags"><span>Chrome</span><span>Skia</span><span>SKP</span><span>WebP</span><span>xz</span></div>
+      <span class="btn">Try it</span>
+    </div>
+    <div class="card" style="margin-top:22px">
+      <h2>Sizes</h2>
+      <table><tr><th>Format</th><th>Lossless</th><th class="n">Size</th></tr>
+      <tr><td>PNG screenshot</td><td>yes</td><td class="n">—</td></tr>
+      <tr><td>WebP screenshot</td><td>yes</td><td class="n">—</td></tr>
+      <tr><td>.shot (drawing commands)</td><td>nearly</td><td class="n">—</td></tr></table>
+    </div>
+  </div>
+  <div class="card"><img src="photo.png" alt=""><p style="margin-top:14px">Images stay images, shrunk to the pixels they cover on screen and stored as lossless WebP.</p></div>
+</main>
+</body></html>

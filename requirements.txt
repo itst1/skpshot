@@ -1,0 +1,4 @@
+skia-python==144.1
+numpy>=2.0
+pillow>=10.0
+fonttools>=4.50
