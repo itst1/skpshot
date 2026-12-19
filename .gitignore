@@ -9,3 +9,4 @@ captures/
 !examples/*.png
 *.shot
 !examples/*.shot
+*.skp
